@@ -3,158 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Final-year project combining Malaysian public transport schedules and commuter sentiment in Power BI.">
-  <title>Transit Insight | Firas Haiman</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #172e28;
-      --muted: #40564c;
-      --accent: #14584b;
-      --line: #dedfd1;
-      --paper: #fffcf4;
-      --radius: 24px;
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
-    h1, h2, h3, p, figure { margin: 0; }
-    a { color: var(--accent); text-underline-offset: 4px; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid #a14224; outline-offset: 4px; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .skip { position: absolute; left: 12px; top: -100px; background: white; padding: 10px 16px; z-index: 3; }
-    .skip:focus { top: 10px; }
-    header { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
-    nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px 30px; padding: 10px 0; }
-    nav a { text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .9rem; font-weight: 650; }
-    .hero { padding: clamp(55px, 9vw, 120px) 0 22px; background: radial-gradient(ellipse at 83% 37%, #edf1d8, transparent 55%), #faf4e7; }
-    .hero-layout { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(24px, 5vw, 76px); }
-    .kicker { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
-    h1, h2 { letter-spacing: -.045em; line-height: 1.07; text-wrap: balance; }
-    h1 { margin: 12px 0 18px; font-size: clamp(2.55rem, 5.6vw, 5.1rem); }
-    h1 span { color: var(--accent); }
-    h2 { margin: 8px 0 16px; font-size: clamp(2rem, 4vw, 3.35rem); }
-    h3 { font-size: 1.18rem; line-height: 1.3; }
-    .muted, .intro, .meta { color: var(--muted); }
-    .intro { max-width: 57ch; font-size: 1.08rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border: 1px solid #c9d7c2; border-radius: 999px; background: white; color: var(--accent); font-weight: 750; text-decoration: none; }
-    .button:hover { background: #ecf3df; border-color: var(--accent); }
-    .primary { background: var(--accent); border-color: var(--accent); color: white; }
-    .primary:hover { background: #0d4339; }
-
-    nav { justify-content: flex-start; }
-    nav .back-home:hover { text-decoration: none; }
-    .hero { padding: clamp(24px, 4vw, 48px) 0 clamp(36px, 7vw, 82px); }
-    .hero h1 { max-width: 17ch; }
-    .section { padding: clamp(30px, 5vw, 60px) 0; }
-    .section + .section { border-top: 1px solid var(--line); }
-    .section p { max-width: 76ch; }
-    .metrics, .workflow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 14px; margin: 24px 0 0; padding: 0; }
-    .metrics div, .workflow li, .findings li { background: white; border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 2.5vw, 24px); }
-    .metrics dt { color: var(--muted); font-size: .91rem; }
-    .metrics dd { margin: 0; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.25rem); font-variant-numeric: tabular-nums; }
-    .workflow { list-style: none; }
-    .workflow p, .findings p { color: var(--muted); margin-top: 8px; }
-    .findings { display: grid; gap: 12px; padding: 0; margin: 20px 0 0; list-style: none; }
-    .findings li { border-left: 4px solid #317d68; }
-    .previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
-    .previews figure { min-width: 0; }
-    .previews img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
-    figcaption { margin-top: 8px; color: var(--muted); }
-    figcaption strong { color: var(--ink); }
-    details { margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: white; }
-    summary { font-weight: 750; cursor: pointer; }
-    pre { margin: 16px 0 0; padding: 16px; max-width: 100%; overflow: auto; background: #f1f3e9; border-radius: 8px; }
-    footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <meta name="description" content="A Malaysian transit case study combining GTFS schedule data and aggregate commuter review analysis.">
+  <title>Urban Mobility Intelligence | Firas Haiman</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://firashaiman.github.io/transit-insight.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Urban Mobility Intelligence | Firas Haiman">
+  <meta property="og:description" content="A Malaysian transit case study combining GTFS schedule data and aggregate commuter review analysis.">
+  <meta property="og:url" content="https://firashaiman.github.io/transit-insight.html">
+  <meta property="og:image" content="https://firashaiman.github.io/assets/transit-insight/rail-time-band-coverage.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="case-page">
   <a href="#main" class="skip">Skip to content</a>
   <header>
     <nav class="wrap" aria-label="Main navigation">
-      <a class="button back-home" href="index.html">← Back to Home</a>
+      <a class="button back-home" href="./#projects">← Back to projects</a>
     </nav>
   </header>
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="kicker">Final-year project · UiTM Arau</p>
+        <p class="kicker">Final-year project · GTFS · Power BI</p>
         <h1>Urban Mobility Intelligence</h1>
-        <p class="intro">I built Transit Insight to bring Malaysian public transport timetables and station reviews into one Power BI report. Users can explore planned service patterns alongside what commuters said about their stations.</p>
-        <dl class="metrics" aria-label="Project data coverage">
-          <div><dt>Scheduled stop records</dt><dd>288,719</dd></div>
-          <div><dt>Commuter review records</dt><dd>25,317</dd></div>
-          <div><dt>Transit groups in the export</dt><dd>6</dd></div>
-        </dl>
-      </div>
-    </section>
-    <section class="section wrap" aria-labelledby="workflow-heading">
-      <h2 id="workflow-heading">Data and workflow</h2>
-      <p>The project uses GTFS feeds for KTMB, Prasarana, and selected BAS.MY networks, alongside Google Maps station ratings and reviews.</p>
-      <ol class="workflow">
-        <li><h3>Prepare the schedules</h3><p>I joined routes, trips, stops, stop times, and service calendars in Python and Pandas to calculate planned dwell and inter-stop travel times.</p></li>
-        <li><h3>Score commuter reviews</h3><p>I joined reviews to station metadata by place ID and used NLTK VADER to classify sentiment, using English translations where available.</p></li>
-        <li><h3>Build the report</h3><p>I used Hadoop HDFS for storage and Apache Hive for querying. Power BI and DAX supported comparisons across modes, stations, and time periods.</p></li>
-      </ol>
-    </section>
-    <section class="section wrap" aria-labelledby="stack-heading">
-      <h2 id="stack-heading">Tech stack</h2>
-      <ul class="workflow" role="list">
-        <li><h3>Python</h3><p>Ran the scripts that converted the raw schedule and review files into datasets for reporting.</p></li>
-        <li><h3>Pandas</h3><p>Joined GTFS tables and matched reviews to station metadata by place ID. It also helped calculate scheduled dwell and travel times.</p></li>
-        <li><h3>NLTK VADER</h3><p>Scored review text and classified it as positive, neutral, or negative. The scoring used English translations when available.</p></li>
-        <li><h3>Hadoop HDFS</h3><p>Stored the prepared schedule and review files for querying.</p></li>
-        <li><h3>Apache Hive</h3><p>Queried the data stored in HDFS using SQL to inspect and analyze the prepared tables.</p></li>
-        <li><h3>Power BI</h3><p>Brought schedule metrics, station ratings, and review sentiment together in an interactive report.</p></li>
-        <li><h3>DAX</h3><p>Defined measures that recalculate when readers filter by transit mode, station, or time period.</p></li>
-        <li><h3>Wix</h3><p>Hosted the public Transit Insight website and presented the Power BI dashboard to visitors.</p></li>
-      </ul>
-    </section>
-    <section class="section wrap" aria-labelledby="findings-heading">
-      <h2 id="findings-heading">What the analysis found</h2>
-      <ul class="findings">
-        <li><h3>Neutral was the most common sentiment label</h3><p>Of the 25,317 review records, 66.2% were labeled neutral, 24.3% positive, and 9.5% negative. The scoring workflow assigned a zero score to missing review text, which contributes to the neutral share.</p></li>
-        <li><h3>BAS.MY accounts for most scheduled records</h3><p>BAS.MY contributed 283,236 of the 288,719 schedule records. Compare results within each mode before interpreting differences in raw counts.</p></li>
-      </ul>
-    </section>
-    <section class="section wrap" aria-labelledby="report-heading">
-      <h2 id="report-heading">Dashboard previews</h2>
+        <p class="intro">I compared planned services with station feedback in Malaysia. The available Prasarana feed uses frequency templates. Expanding those templates produced estimated stop records across all five time bands for LRT, MRT, Monorail, and BRT.</p>
+        <div class="actions"><a class="button primary" href="https://github.com/firashaiman/urban-mobility-intelligence">View transit project on GitHub</a></div>
       <div class="previews">
         <figure>
-          <a href="assets/transit-insight/overview.jpg"><img src="assets/transit-insight/overview.jpg" alt="Transit Insight Power BI report, Overview page" loading="lazy"></a>
-          <figcaption><strong>Overview.</strong> Explores the transport coverage, station ratings, and sentiment breakdown in one view.</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/transit-insight/operational-insights.jpg"><img src="assets/transit-insight/operational-insights.jpg" alt="Transit Insight Power BI report, Operational Insights page" loading="lazy"></a>
-          <figcaption><strong>Operational Insights.</strong> Shows routes, stop locations, and travel and dwell times derived from the schedule.</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/transit-insight/sentiment-analysis.jpg"><img src="assets/transit-insight/sentiment-analysis.jpg" alt="Transit Insight Power BI report, Sentiment Analysis page" loading="lazy"></a>
-          <figcaption><strong>Sentiment Analysis.</strong> Compares station ratings and the distribution of review sentiment across transit modes.</figcaption>
-        </figure>
-        <figure>
-          <a href="assets/transit-insight/peak-hour-insights.jpg"><img src="assets/transit-insight/peak-hour-insights.jpg" alt="Transit Insight Power BI report, Peak Hour Insights page" loading="lazy"></a>
-          <figcaption><strong>Peak Hour Insights.</strong> Compares scheduled activity, dwell time, and estimated speed across time periods.</figcaption>
+          <a href="assets/transit-insight/rail-time-band-coverage.png" aria-label="View full size – Rail time-band coverage after headway expansion"><img src="assets/transit-insight/rail-time-band-coverage.png" alt="Coverage table showing estimated stop records in five time bands for LRT, MRT, Monorail, and BRT" width="1344" height="544" loading="lazy"></a>
+          <figcaption>Rail time-band coverage after headway expansion · <a href="assets/transit-insight/rail-time-band-coverage.png">View full size<span class="visually-hidden"> – Rail time-band coverage after headway expansion</span></a></figcaption>
         </figure>
       </div>
+      </div>
     </section>
-    <section class="section wrap" aria-labelledby="evaluation-heading">
-      <h2 id="evaluation-heading">Evaluation and scope</h2>
-      <p>I evaluated Transit Insight with a quasi-experimental pre/post study and user acceptance testing. The acceptance testing covered ease of use, usefulness, attitude, and intention to use the platform.</p>
-      <p class="intro" style="margin-top: 12px;">The schedule metrics describe planned service. Actual ridership, delays, and cancellations would require observed service data. Review coverage and translation quality affect the sentiment results.</p>
+    <section class="section wrap" aria-labelledby="findings">
+      <h2 id="findings">What the analysis found</h2>
+      <ul class="findings">
+        <li><h3>Rating and text sentiment gave different signals</h3><p>MRT averaged 4.37 stars across 5,687 review records. BRT averaged 3.76 stars across 106 records, while its average scaled VADER score was slightly higher, 3.27 versus 3.21. The unequal samples and small difference make a text-sentiment ranking unreliable.</p></li>
+        <li><h3>Missing text affects the neutral share</h3><p>Of 25,317 review records, 13,689 had neither source text nor a translation. The original scoring rule assigned those records a zero, which contributes to the neutral share.</p></li>
+      </ul>
     </section>
-    <section class="section wrap" aria-labelledby="project-links-heading">
-      <h2 id="project-links-heading">Project links</h2>
-    <div class="actions">
-      <a class="button primary" href="https://app.powerbi.com/view?r=eyJrIjoiYTE1YTBlMGUtMTUzMC00NDZjLThmN2ItMmRlYWUyMmI3NzYxIiwidCI6ImNkY2JiMGUyLTlmZWEtNGY1NC04NjcwLTY3MjcwNzc5N2FkYSIsImMiOjEwfQ%3D%3D&amp;pageName=682d2257edbe6009a410">Open interactive report</a>
-      <a class="button" href="https://github.com/firashaiman/urban-mobility-intelligence">View project on GitHub</a>
-      <a class="button" href="https://amadslah62.wixsite.com/transit-insight/dashboard">Visit the Transit Insight site</a>
-    </div>
+    <section class="section wrap" aria-labelledby="workflow">
+      <h2 id="workflow">Data and workflow</h2>
+      <p>Schedule coverage includes LRT, MRT, KTM, Monorail, BRT, and BAS.MY. Review coverage includes 309 unique place IDs from June 2012 through May 2026. BAS.MY appears only in the schedule data.</p>
+      <p class="evidence">I joined schedule files in Pandas, used Hadoop and Hive for storage and querying, and scored review text with NLTK VADER. This sample’s frequency-based rail departures are estimates. GTFS provides planned times, and speeds derived from them use straight-line distance between stops.</p>
+      <p class="evidence">Schedule sources are credited to <a href="https://developer.data.gov.my/realtime-api/gtfs-static.en">data.gov.my and the respective operators</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </section>
+    <section class="section wrap" aria-labelledby="evaluation">
+      <h2 id="evaluation">Evaluation and scope</h2>
+      <p>The project used a pre/post study and user acceptance testing. Participant counts and outcome scores are pending verification. A manual accuracy check by review language and translation status remains open.</p>
+      <p class="evidence">This page presents aggregate findings while review-data permissions and public report drill-through exposure are checked.</p>
+    </section>
+    <section class="section wrap" aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <ul class="tags" role="list"><li>Python</li><li>Pandas</li><li>NLTK VADER</li><li>Hadoop HDFS</li><li>Apache Hive</li><li>Power BI</li><li>DAX</li></ul>
+    </section>
+    <section class="section wrap" aria-labelledby="more">
+      <h2 id="more">Explore more</h2>
+      <div class="actions closing-links"><a class="button" href="retail-sales.html">Next project · Retail Sales &amp; Profitability</a><a class="button" href="mailto:firashaiman266@gmail.com">Email me</a></div>
     </section>
   </main>
   <footer class="wrap"><p>© 2026 Muhammad Firas Haiman Bin Taha</p></footer>

@@ -3,81 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An Excel, Power Query, and Python project for tracking stockouts, reorder priorities, and weekday sales.">
+  <meta name="description" content="An Excel, Power Query, and Python project for stockout and reorder reporting.">
   <title>Retail Replenishment Tracker | Firas Haiman</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #172e28;
-      --muted: #40564c;
-      --accent: #14584b;
-      --line: #dedfd1;
-      --paper: #fffcf4;
-      --radius: 24px;
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; }
-    h1, h2, h3, p, figure { margin: 0; }
-    a { color: var(--accent); text-underline-offset: 4px; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid #a14224; outline-offset: 4px; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .skip { position: absolute; left: 12px; top: -100px; background: white; padding: 10px 16px; z-index: 3; }
-    .skip:focus { top: 10px; }
-    header { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid var(--line); }
-    nav { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px 30px; padding: 10px 0; }
-    nav a { text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .9rem; font-weight: 650; }
-    .hero { padding: clamp(55px, 9vw, 120px) 0 22px; background: radial-gradient(ellipse at 83% 37%, #edf1d8, transparent 55%), #faf4e7; }
-    .hero-layout { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: clamp(24px, 5vw, 76px); }
-    .kicker { color: var(--accent); font-size: .8rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
-    h1, h2 { letter-spacing: -.045em; line-height: 1.07; text-wrap: balance; }
-    h1 { margin: 12px 0 18px; font-size: clamp(2.55rem, 5.6vw, 5.1rem); }
-    h1 span { color: var(--accent); }
-    h2 { margin: 8px 0 16px; font-size: clamp(2rem, 4vw, 3.35rem); }
-    h3 { font-size: 1.18rem; line-height: 1.3; }
-    .muted, .intro, .meta { color: var(--muted); }
-    .intro { max-width: 57ch; font-size: 1.08rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 16px; border: 1px solid #c9d7c2; border-radius: 999px; background: white; color: var(--accent); font-weight: 750; text-decoration: none; }
-    .button:hover { background: #ecf3df; border-color: var(--accent); }
-    .primary { background: var(--accent); border-color: var(--accent); color: white; }
-    .primary:hover { background: #0d4339; }
-
-    nav { justify-content: flex-start; }
-    nav .back-home:hover { text-decoration: none; }
-    .hero { padding: clamp(24px, 4vw, 48px) 0 clamp(36px, 7vw, 82px); }
-    .hero h1 { max-width: 17ch; }
-    .section { padding: clamp(30px, 5vw, 60px) 0; }
-    .section + .section { border-top: 1px solid var(--line); }
-    .section p { max-width: 76ch; }
-    .metrics, .workflow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 14px; margin: 24px 0 0; padding: 0; }
-    .metrics div, .workflow li, .findings li { background: white; border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 2.5vw, 24px); }
-    .metrics dt { color: var(--muted); font-size: .91rem; }
-    .metrics dd { margin: 0; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.25rem); font-variant-numeric: tabular-nums; }
-    .workflow { list-style: none; }
-    .workflow p, .findings p { color: var(--muted); margin-top: 8px; }
-    .findings { display: grid; gap: 12px; padding: 0; margin: 20px 0 0; list-style: none; }
-    .findings li { border-left: 4px solid #317d68; }
-    .previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
-    .previews figure { min-width: 0; }
-    .previews img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
-    figcaption { margin-top: 8px; color: var(--muted); }
-    figcaption strong { color: var(--ink); }
-    details { margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: white; }
-    summary { font-weight: 750; cursor: pointer; }
-    pre { margin: 16px 0 0; padding: 16px; max-width: 100%; overflow: auto; background: #f1f3e9; border-radius: 8px; }
-    footer { padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="canonical" href="https://firashaiman.github.io/retail-replenishment.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Retail Replenishment Tracker | Firas Haiman">
+  <meta property="og:description" content="An Excel, Power Query, and Python project for stockout and reorder reporting.">
+  <meta property="og:url" content="https://firashaiman.github.io/retail-replenishment.html">
+  <meta property="og:image" content="https://firashaiman.github.io/assets/retail-replenishment/revised-weekday-sales.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="case-page">
   <a href="#main" class="skip">Skip to content</a>
   <header>
     <nav class="wrap" aria-label="Main navigation">
-      <a class="button back-home" href="index.html">← Back to Home</a>
+      <a class="button back-home" href="./#projects">← Back to projects</a>
     </nav>
   </header>
   <main id="main">
@@ -85,59 +27,46 @@
       <div class="wrap">
         <p class="kicker">Inventory analytics · Excel · Power Query</p>
         <h1>Retail Replenishment Tracker</h1>
-        <p class="intro">I built an Excel dashboard to show which products need replenishment, which stock records need review, and when the tracked products sell the most. The demo replays historical sales and inventory one day at a time for store STR-1006.</p>
-        <dl class="metrics" aria-label="Results for 28 June 2025">
-          <div><dt>Products tracked</dt><dd>20</dd></div>
-          <div><dt>Products to replenish</dt><dd>4</dd></div>
-          <div><dt>Average units sold on Sundays</dt><dd>2.75</dd></div>
-        </dl>
-      </div>
-    </section>
-    <section class="section wrap" aria-labelledby="workflow-heading">
-      <h2 id="workflow-heading">Data and workflow</h2>
-      <p>The project uses the <a href="https://data.mendeley.com/datasets/27x8mjm8k4/1">Retail Transactions and Stocks dataset</a>. I used one store and 20 products to build a repeatable daily reporting workflow.</p>
-      <ol class="workflow">
-        <li><h3>Export one day at a time</h3><p>The Python script matches sales to the inventory record valid on the same day. Windows Task Scheduler runs the exporter, and each run writes one dated CSV.</p></li>
-        <li><h3>Calculate stock status</h3><p>Power Query combines the CSVs and calculates reorder points using seven days of sales, a seven-day lead time, and two units of safety stock. The lead time and safety stock are demo assumptions.</p></li>
-        <li><h3>Review the dashboard</h3><p>Excel Refresh All loads new exports. The dashboard puts stockouts first, shows overstock flags based on more than 28 days of stock cover, and averages sales by weekday over the last 28 dates.</p></li>
-      </ol>
-    </section>
-    <section class="section wrap" aria-labelledby="stack-heading">
-      <h2 id="stack-heading">Tech stack</h2>
-      <ul class="workflow" role="list">
-        <li><h3>Microsoft Excel</h3><p>Built the dashboard, formula-driven priority list, and weekday sales chart.</p></li>
-        <li><h3>Power Query</h3><p>Combined the daily files and calculated the latest stock snapshot, reorder points, and stock cover.</p></li>
-        <li><h3>Python</h3><p>Matched sales and inventory records and exported the next historical day as a CSV.</p></li>
-        <li><h3>Windows Task Scheduler</h3><p>Ran the export script daily to simulate an incoming inventory file.</p></li>
-      </ul>
-    </section>
-    <section class="section wrap" aria-labelledby="findings-heading">
-      <h2 id="findings-heading">What the analysis found</h2>
-      <ul class="findings">
-        <li><h3>Four products needed replenishment</h3><p>On 28 June 2025, one product was out of stock and three others were at or below their reorder points.</p></li>
-        <li><h3>Sunday had the highest average sales</h3><p>Sunday averaged 2.75 units sold across four Sundays in the 28-day window, followed by Saturday at 1.25 units.</p></li>
-        <li><h3>Zero overstock flags among products with calculable cover</h3><p>No product with a calculable stock cover exceeded 28 days. The tracker reported 13 products with no recent sales and flagged three stock records for review.</p></li>
-      </ul>
-    </section>
-    <section class="section wrap" aria-labelledby="report-heading">
-      <h2 id="report-heading">Dashboard previews</h2>
+        <p class="intro">I built an Excel dashboard to flag stockouts and reorder priorities. I selected 20 products using 1–14 June 2025 sales, then evaluated a separate 28-day period. The holdout sample recorded <strong>13 units sold</strong>, so weekday differences are descriptive.</p>
+        <div class="actions"><a class="button primary" href="https://github.com/firashaiman/retail-replenishment-tracker">View replenishment project on GitHub</a><a class="button" href="https://github.com/firashaiman/retail-replenishment-tracker/raw/refs/heads/main/Retail%20Replenishment%20Tracker.xlsx">Download Excel template</a></div>
       <div class="previews">
         <figure>
-          <a href="assets/retail-replenishment/dashboard.png"><img src="assets/retail-replenishment/dashboard.png" alt="Full-size Excel dashboard for 28 June 2025 with replenishment priorities and weekday sales" width="1437" height="538" loading="lazy"></a>
-          <figcaption><strong>Replenishment Dashboard.</strong> Review stock issues, the products to replenish, and the strongest sales weekday.</figcaption>
+          <a href="assets/retail-replenishment/revised-weekday-sales.png" aria-label="View full size – Revised weekday sales chart"><img src="assets/retail-replenishment/revised-weekday-sales.png" alt="Average weekday sales across 28 days, with Thursday highest at one unit" width="1344" height="656" loading="lazy"></a>
+          <figcaption>Revised weekday sales chart · <a href="assets/retail-replenishment/revised-weekday-sales.png">View full size<span class="visually-hidden"> – Revised weekday sales chart</span></a></figcaption>
         </figure>
+      </div>
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="findings">
+      <h2 id="findings">What the analysis found</h2>
+      <ul class="findings">
+        <li><h3>Five products were out of stock</h3><p>As of 12 July 2025, five products had recorded zero stock. The seven-day calculation flagged one additional product with positive stock and recent sales for reorder and four stock records for review.</p></li>
+        <li><h3>Stock cover changed when the demand window changed</h3><p>Stock cover could be calculated for 1 of 20 products using seven days of sales and 5 of 20 using 28 days. Of those five, three exceeded 28 days of cover. Positive-stock products with zero recent sales remain a separate review group.</p></li>
+        <li><h3>Thursday was highest in this sample</h3><p>Across the four Thursdays in the holdout period, the 20 selected products averaged 1.00 unit sold per day. With 13 total units in the full period, the result does not establish a recurring peak.</p></li>
+      </ul>
+    </section>
+    <section class="section wrap" aria-labelledby="workflow">
+      <h2 id="workflow">Data and workflow</h2>
+      <p>Python writes dated CSVs from the historical source. The initial four-week batch was run manually. Windows Task Scheduler can generate subsequent files daily, and Power Query reads new files when Excel refreshes.</p>
+      <p class="evidence">The downloadable demonstration workbook requires Microsoft 365 or Excel 2021 or later on Windows. Point its Power Query folder source at <code>daily_exports_v2</code> and refresh before using its figures. The download retains the original saved snapshot.</p>
+      <p class="evidence">Source: Jimmy Smith, <a href="https://doi.org/10.17632/27x8mjm8k4.1">Retail Transactions and Stocks Data</a>, version 1.</p>
+    </section>
+    <section class="section wrap" aria-labelledby="power-query">
+      <h2 id="power-query">Power Query setup</h2>
+      <div class="previews">
         <figure>
-          <a href="assets/retail-replenishment/power-query-import.png"><img src="assets/retail-replenishment/power-query-import.png" alt="Power Query showing two dated inventory exports combined into one table" width="1916" height="836" loading="lazy"></a>
-          <figcaption><strong>Power Query import.</strong> Combine multiple dated CSVs into one inventory history.</figcaption>
+          <a href="assets/retail-replenishment/power-query-import.png" aria-label="View full size – Initial folder-import demonstration"><img src="assets/retail-replenishment/power-query-import.png" alt="Power Query preview showing two dated CSV files combined in one table" width="1916" height="836" loading="lazy"></a>
+          <figcaption>Initial folder-import demonstration · <a href="assets/retail-replenishment/power-query-import.png">View full size<span class="visually-hidden"> – Initial folder-import demonstration</span></a></figcaption>
         </figure>
       </div>
     </section>
-    <section class="section wrap" aria-labelledby="project-links-heading">
-      <h2 id="project-links-heading">Project links</h2>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/firashaiman/retail-replenishment-tracker/raw/refs/heads/main/Retail%20Replenishment%20Tracker.xlsx">Download Excel workbook</a>
-        <a class="button" href="https://github.com/firashaiman/retail-replenishment-tracker">View project on GitHub</a>
-      </div>
+    <section class="section wrap" aria-labelledby="stack">
+      <h2 id="stack">Tech stack</h2>
+      <ul class="tags" role="list"><li>Excel</li><li>Power Query</li><li>Python</li><li>Windows Task Scheduler</li></ul>
+    </section>
+    <section class="section wrap" aria-labelledby="more">
+      <h2 id="more">Explore more</h2>
+      <div class="actions closing-links"><a class="button" href="transit-insight.html">Next project · Urban Mobility Intelligence</a><a class="button" href="mailto:firashaiman266@gmail.com">Email me</a></div>
     </section>
   </main>
   <footer class="wrap"><p>© 2026 Muhammad Firas Haiman Bin Taha</p></footer>
