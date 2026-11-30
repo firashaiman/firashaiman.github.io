@@ -12,7 +12,7 @@
   <meta property="og:title" content="Retail Replenishment Tracker | Firas Haiman">
   <meta property="og:description" content="An Excel, Power Query, and Python project for stockout and reorder reporting.">
   <meta property="og:url" content="https://firashaiman.github.io/retail-replenishment.html">
-  <meta property="og:image" content="https://firashaiman.github.io/assets/retail-replenishment/revised-weekday-sales.png">
+  <meta property="og:image" content="https://firashaiman.github.io/assets/retail-replenishment/power-query-import.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="case-page">
@@ -31,8 +31,8 @@
         <div class="actions"><a class="button primary" href="https://github.com/firashaiman/retail-replenishment-tracker">View replenishment project on GitHub</a><a class="button" href="https://github.com/firashaiman/retail-replenishment-tracker/raw/refs/heads/main/Retail%20Replenishment%20Tracker.xlsx">Download Excel template</a></div>
       <div class="previews">
         <figure>
-          <a href="assets/retail-replenishment/revised-weekday-sales.png" aria-label="View full size – Revised weekday sales chart"><img src="assets/retail-replenishment/revised-weekday-sales.png" alt="Average weekday sales across 28 days, with Thursday highest at one unit" width="1344" height="656" loading="lazy"></a>
-          <figcaption>Revised weekday sales chart · <a href="assets/retail-replenishment/revised-weekday-sales.png">View full size<span class="visually-hidden"> – Revised weekday sales chart</span></a></figcaption>
+          <a href="assets/retail-replenishment/power-query-import.png" aria-label="View full size – Original Power Query folder import"><img src="assets/retail-replenishment/power-query-import.png" alt="Excel Power Query combining two dated inventory CSV files" width="1916" height="836" loading="lazy"></a>
+          <figcaption>Original Power Query folder import · <a href="assets/retail-replenishment/power-query-import.png">View full size<span class="visually-hidden"> – Original Power Query folder import</span></a></figcaption>
         </figure>
       </div>
       </div>
@@ -50,15 +50,6 @@
       <p>Python writes dated CSVs from the historical source. The initial four-week batch was run manually. Windows Task Scheduler can generate subsequent files daily, and Power Query reads new files when Excel refreshes.</p>
       <p class="evidence">The downloadable demonstration workbook requires Microsoft 365 or Excel 2021 or later on Windows. Point its Power Query folder source at <code>daily_exports_v2</code> and refresh before using its figures. The download retains the original saved snapshot.</p>
       <p class="evidence">Source: Jimmy Smith, <a href="https://doi.org/10.17632/27x8mjm8k4.1">Retail Transactions and Stocks Data</a>, version 1.</p>
-    </section>
-    <section class="section wrap" aria-labelledby="power-query">
-      <h2 id="power-query">Power Query setup</h2>
-      <div class="previews">
-        <figure>
-          <a href="assets/retail-replenishment/power-query-import.png" aria-label="View full size – Initial folder-import demonstration"><img src="assets/retail-replenishment/power-query-import.png" alt="Power Query preview showing two dated CSV files combined in one table" width="1916" height="836" loading="lazy"></a>
-          <figcaption>Initial folder-import demonstration · <a href="assets/retail-replenishment/power-query-import.png">View full size<span class="visually-hidden"> – Initial folder-import demonstration</span></a></figcaption>
-        </figure>
-      </div>
     </section>
     <section class="section wrap" aria-labelledby="stack">
       <h2 id="stack">Tech stack</h2>
