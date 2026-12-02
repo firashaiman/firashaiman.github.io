@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Malaysian transit case study combining GTFS schedule data and aggregate commuter review analysis.">
+  <meta name="description" content="A final-year project combining Malaysian transit schedules, commuter sentiment, and a route planner, evaluated through user testing.">
   <title>Urban Mobility Intelligence | Muhammad Firas Haiman Bin Taha</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="canonical" href="https://firashaiman.github.io/transit-insight.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Urban Mobility Intelligence | Muhammad Firas Haiman Bin Taha">
-  <meta property="og:description" content="A Malaysian transit case study combining GTFS schedule data and aggregate commuter review analysis.">
+  <meta property="og:description" content="A final-year project combining Malaysian transit schedules, commuter sentiment, and a route planner, evaluated through user testing.">
   <meta property="og:url" content="https://firashaiman.github.io/transit-insight.html">
-  <meta property="og:image" content="https://firashaiman.github.io/assets/transit-insight/rail-time-band-coverage.png">
+  <meta property="og:image" content="https://firashaiman.github.io/assets/transit-insight/overview.jpg">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="case-page">
@@ -25,39 +25,68 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="kicker">Final-year project · GTFS · Power BI</p>
+        <p class="kicker">Final-year project · Public transport analytics</p>
         <h1>Urban Mobility Intelligence</h1>
-        <p class="intro">I compared planned services with station feedback in Malaysia. The available Prasarana feed uses frequency templates. Expanding those templates produced estimated stop records across all five time bands for LRT, MRT, Monorail, and BRT.</p>
-        <div class="actions"><a class="button primary" href="https://github.com/firashaiman/urban-mobility-intelligence">View transit project on GitHub</a></div>
-      <div class="previews">
-        <figure>
-          <a href="assets/transit-insight/rail-time-band-coverage.png" aria-label="View full size – Rail time-band coverage after headway expansion"><img src="assets/transit-insight/rail-time-band-coverage.webp" alt="Coverage table showing estimated stop records in five time bands for LRT, MRT, Monorail, and BRT" width="1344" height="544" loading="lazy"></a>
-          <figcaption>Rail time-band coverage after headway expansion · <a href="assets/transit-insight/rail-time-band-coverage.png">View full size<span class="visually-hidden"> – Rail time-band coverage after headway expansion</span></a></figcaption>
-        </figure>
-      </div>
+        <p class="intro">I built Transit Insight, a dashboard and route planner that brings Malaysian public transport timetables and commuter feedback together. Users can explore scheduled services, see what passengers report about selected stations, and plan a route between stops.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/firashaiman/urban-mobility-intelligence">View project on GitHub</a>
+        </div>
+        <div class="previews">
+          <figure>
+            <img src="assets/transit-insight/overview.jpg" alt="Transit Insight dashboard showing stops by transport mode, scheduled trips by stop, and commuter review summaries" width="1292" height="729">
+            <figcaption>The original Power BI dashboard overview.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
-    <section class="section wrap" aria-labelledby="findings">
-      <h2 id="findings">What the analysis found</h2>
+    <section class="section wrap" aria-labelledby="features">
+      <h2 id="features">What I built</h2>
+      <p>Timetables and station reviews often sit on different platforms. My project brought both sources into one website so commuters could compare planned services and see feedback about the stations they might use.</p>
       <ul class="findings">
-        <li><h3>Rating and text sentiment gave different signals</h3><p>MRT averaged 4.37 stars across 5,687 review records. BRT averaged 3.76 stars across 106 records, while its average scaled VADER score was slightly higher, 3.27 versus 3.21. The unequal samples and small difference make a text-sentiment ranking unreliable.</p></li>
-        <li><h3>Missing text affects the neutral share</h3><p>Of 25,317 review records, 13,689 had neither source text nor a translation. The original scoring rule assigned those records a zero, which contributes to the neutral share.</p></li>
+        <li>
+          <h3>Public transport dashboard</h3>
+          <p>The Power BI report lets users explore stop coverage, scheduled trips by time of day, station ratings, and sentiment in commuter reviews across the networks in the dataset.</p>
+        </li>
+        <li>
+          <h3>Route planner</h3>
+          <p>Users select a starting stop and a destination in the Streamlit app. The planner finds a path through the transit network and displays it on a map alongside available station sentiment.</p>
+        </li>
       </ul>
     </section>
     <section class="section wrap" aria-labelledby="workflow">
       <h2 id="workflow">Data and workflow</h2>
-      <p>Schedule coverage includes LRT, MRT, KTM, Monorail, BRT, and BAS.MY. Review coverage includes 309 unique place IDs from June 2012 through May 2026. BAS.MY appears only in the schedule data.</p>
-      <p class="evidence">I joined schedule files in Pandas, used Hadoop and Hive for storage and querying, and scored review text with NLTK VADER. This sample’s frequency-based rail departures are estimates. GTFS provides planned times, and speeds derived from them use straight-line distance between stops.</p>
-      <p class="evidence">Schedule sources are credited to <a href="https://developer.data.gov.my/realtime-api/gtfs-static.en">data.gov.my and the respective operators</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p>I combined official GTFS Static timetables for selected Malaysian rail and bus services with public Google Maps reviews for selected stations. Schedule data covered LRT, MRT, KTM, Monorail, BRT, and myBas. The myBas data covered schedules only.</p>
+      <p class="evidence">I used Pandas to clean and join the schedule tables and prepare the reviews for analysis. I scored review text with NLTK VADER, then stored the processed datasets in Hadoop HDFS and defined external Hive tables for querying.</p>
+      <p class="evidence">Schedule data comes from <a href="https://developer.data.gov.my/realtime-api/gtfs-static.en">data.gov.my and the respective operators</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
     </section>
     <section class="section wrap" aria-labelledby="evaluation">
-      <h2 id="evaluation">Evaluation and scope</h2>
-      <p>The project used a pre/post study and user acceptance testing. Participant counts and outcome scores are pending verification. A manual accuracy check by review language and translation status remains open.</p>
-      <p class="evidence">This page presents aggregate findings while review-data permissions and public report drill-through exposure are checked.</p>
+      <h2 id="evaluation">How I evaluated the prototype</h2>
+      <p>I asked the same group to answer a survey before and after trying Transit Insight. I also ran a user acceptance test covering ease of use, usefulness, attitude, and intention to use the platform.</p>
+      <ul class="findings">
+        <li>
+          <h3>Before-and-after survey</h3>
+          <p>The average route-planning rating rose from 2.97 to 3.21. Safety and awareness (3.00 to 3.30) and perceived helpfulness (2.95 to 3.25) showed the largest gains.</p>
+        </li>
+        <li>
+          <h3>User acceptance test</h3>
+          <p>Among 46 respondents, intention to use and perceived ease of use received the highest average scores of the four dimensions measured.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="section wrap" aria-labelledby="scope">
+      <h2 id="scope">Project scope and limitations</h2>
+      <p>GTFS Static gives planned service times. The prototype has no live delay, cancellation, or vehicle tracking feed. Review results reflect the stations and entries included, and automated sentiment can miss slang or mixed-language phrasing. The original dashboard also grouped records with missing review text into the neutral category.</p>
     </section>
     <section class="section wrap" aria-labelledby="stack">
       <h2 id="stack">Tech stack</h2>
-      <ul class="tags" role="list"><li>Python</li><li>Pandas</li><li>NLTK VADER</li><li>Hadoop HDFS</li><li>Apache Hive</li><li>Power BI</li><li>DAX</li></ul>
+      <ul class="findings">
+        <li><h3>Python and Pandas</h3><p>Cleaned and joined GTFS tables and prepared review data.</p></li>
+        <li><h3>NLTK VADER</h3><p>Scored the sentiment in commuter review text.</p></li>
+        <li><h3>Hadoop HDFS and Apache Hive</h3><p>Stored the processed datasets and made them queryable through external tables.</p></li>
+        <li><h3>Power BI and DAX</h3><p>Built the interactive dashboard and calculated report measures.</p></li>
+        <li><h3>Streamlit and NetworkX</h3><p>Built the route planner interface and found paths between stops in the transit network.</p></li>
+        <li><h3>Wix Studio</h3><p>Built the project website that brought the dashboard and route planner together.</p></li>
+      </ul>
     </section>
     <section class="section wrap" aria-labelledby="more">
       <h2 id="more">Explore more</h2>
