@@ -20,7 +20,7 @@
   <a href="#main" class="skip">Skip to content</a>
   <header>
     <nav class="wrap" aria-label="Main navigation">
-      <a class="site-brand" href="#home">Firas Haiman</a>
+      <a class="site-brand" href="#home" aria-label="Muhammad Firas Haiman Bin Taha, home">Firas Haiman</a>
       <div class="nav-links">
         <a href="#home">Home</a>
         <a href="#projects">Projects</a>
@@ -34,12 +34,19 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="intro-title">
       <div class="wrap">
-        <h1 id="intro-title">Firas Haiman<span>.</span></h1>
-        <p class="intro">I’m a final-year IT student at UiTM Arau seeking entry-level Data Analyst and BI Analyst roles. I use SQL, Python, Excel, and Power BI to investigate how sales, stock, and service data can guide decisions.</p>
+        <p class="kicker hero-role">Data Analyst · Business Intelligence</p>
+        <h1 id="intro-title">Muhammad Firas Haiman Bin Taha</h1>
+        <p class="intro">I’m a final-year IT student at UiTM Arau. I use SQL, Python, Excel, and Power BI to analyze sales, inventory, and public transport data.</p>
         <div class="actions">
           <a class="button primary" href="#projects">See my projects</a>
           <a class="button" href="mailto:firashaiman266@gmail.com">Email me</a>
         </div>
+        <dl class="quick-facts">
+          <div><dt>CGPA</dt><dd>3.78</dd></div>
+          <div><dt>Academic recognition</dt><dd>Dean’s List every semester to date</dd></div>
+          <div><dt>Internship</dt><dd>UTM Digital · Ends <time datetime="2026-12-11">11 December 2026</time></dd></div>
+          <div><dt>Full-time start</dt><dd>By arrangement after my internship</dd></div>
+        </dl>
       </div>
     </section>
     <section class="wrap" id="projects" aria-labelledby="projects-heading">
@@ -48,9 +55,10 @@
         <p class="kicker">Power BI · Retail analytics</p>
         <h3>Retail Sales &amp; Profitability</h3>
         <p class="intro">I built a two-page Power BI report to track monthly sales and investigate how profit varies by product subcategory, year, and discount rate.</p>
+        <p class="project-source"><strong>Dataset</strong> Tableau Sample Superstore, a public retail sample.</p>
         <div class="sales-previews sales-preview-single">
           <figure>
-            <a href="retail-sales.html" aria-label="View sales case study"><img src="assets/sales-performance/sales-overview.png" alt="Power BI sales overview with sales and profit KPIs and monthly and category breakdowns" width="972" height="561" loading="lazy"></a>
+            <img src="assets/sales-performance/sales-overview.webp" alt="Power BI sales overview with sales and profit KPIs and monthly and category breakdowns" width="972" height="561" loading="lazy">
           </figure>
         </div>
         <p><strong>Finding.</strong> South region sales grew by $29,295.63 from 2020 to 2021, while profit fell by $8,853.90.</p>
@@ -58,44 +66,46 @@
           <p class="stack-label">Tech stack</p>
           <ul class="tags" role="list"><li>MySQL</li><li>Power BI</li><li>DAX</li></ul>
         </div>
-        <div class="actions"><a class="button primary" href="retail-sales.html">View sales case study</a><a class="button" href="https://app.powerbi.com/view?r=eyJrIjoiM2RjMGFjNTUtOTFjNS00M2EyLWFjOWItMTA5Mjk1OGJmOTE0IiwidCI6ImNkY2JiMGUyLTlmZWEtNGY1NC04NjcwLTY3MjcwNzc5N2FkYSIsImMiOjEwfQ%3D%3D">Live report</a></div>
+        <div class="actions"><a class="button primary" href="retail-sales.html">View sales case study</a><a class="button" href="https://app.powerbi.com/view?r=eyJrIjoiM2RjMGFjNTUtOTFjNS00M2EyLWFjOWItMTA5Mjk1OGJmOTE0IiwidCI6ImNkY2JiMGUyLTlmZWEtNGY1NC04NjcwLTY3MjcwNzc5N2FkYSIsImMiOjEwfQ%3D%3D">Live report</a><a class="button" href="https://github.com/firashaiman/retail-sales-profitability-powerbi">Sales on GitHub</a></div>
       </article>
       <article class="project sales-project" id="retail-replenishment">
         <p class="kicker">Excel · Inventory analytics</p>
         <h3>Retail Replenishment Tracker</h3>
-        <p class="intro">I replayed historical stock records to test a replenishment dashboard and compared seven-day and 28-day stock-cover estimates.</p>
+        <p class="intro">I built an Excel dashboard to answer a stockroom question: which products should I reorder or check first?</p>
+        <p class="project-source"><strong>Dataset</strong> Public historical retail sales and stock records from Mendeley Data.</p>
         <div class="sales-previews sales-preview-single">
           <figure>
-            <a href="retail-replenishment.html" aria-label="View replenishment case study"><img src="assets/retail-replenishment/power-query-import.png" alt="Excel Power Query combining two dated inventory CSV files" width="1916" height="836" loading="lazy"></a>
+            <img src="assets/retail-replenishment/power-query-import.webp" alt="Excel Power Query combining two dated inventory CSV files" width="1916" height="836" loading="lazy">
           </figure>
         </div>
-        <p><strong>Finding.</strong> The revised four-week sample contains 13 units sold across 20 products. The 12 July snapshot recorded five stockouts.</p>
+        <p><strong>Finding.</strong> The dashboard puts products at zero stock at the top and flags missing or negative counts for review. In the 12 July 2025 snapshot, it flagged five stockouts and four records to check.</p>
         <div class="project-stack">
           <p class="stack-label">Tech stack</p>
           <ul class="tags" role="list"><li>Excel</li><li>Power Query</li><li>Python</li><li>Windows Task Scheduler</li></ul>
         </div>
-        <div class="actions"><a class="button primary" href="retail-replenishment.html">View replenishment case study</a></div>
+        <div class="actions"><a class="button primary" href="retail-replenishment.html">View replenishment case study</a><a class="button" href="https://github.com/firashaiman/retail-replenishment-tracker">Replenishment on GitHub</a></div>
       </article>
       <article class="project sales-project" id="transit-insight">
         <p class="kicker">Final-year project · Transit analytics</p>
         <h3>Urban Mobility Intelligence</h3>
-        <p class="intro">I combined Malaysian GTFS schedules and station reviews to explore planned service and commuter feedback.</p>
+        <p class="intro">I compared Malaysian public transport schedules with station ratings and written feedback.</p>
+        <p class="project-source"><strong>Dataset</strong> Public Malaysian GTFS schedules and Google Maps station reviews.</p>
         <div class="sales-previews sales-preview-single">
           <figure>
-            <a href="transit-insight.html" aria-label="View transit case study"><img src="assets/transit-insight/rail-time-band-coverage.png" alt="Coverage table showing estimated stop records in five time bands for LRT, MRT, Monorail, and BRT" width="1344" height="544" loading="lazy"></a>
+            <img src="assets/transit-insight/rail-time-band-coverage.webp" alt="Coverage table showing estimated stop records in five time bands for LRT, MRT, Monorail, and BRT" width="1344" height="544" loading="lazy">
           </figure>
         </div>
-        <p><strong>Finding.</strong> After expanding the available Prasarana feed’s headways, all four tested modes had estimated stop records in all five time bands.</p>
+        <p><strong>Finding.</strong> More than half of the review records had no written feedback. The original analysis counted those entries as neutral alongside written reviews with neutral language.</p>
         <div class="project-stack">
           <p class="stack-label">Tech stack</p>
           <ul class="tags" role="list"><li>Python</li><li>Pandas</li><li>NLTK VADER</li><li>Hadoop HDFS</li><li>Apache Hive</li><li>Power BI</li><li>DAX</li></ul>
         </div>
-        <div class="actions"><a class="button primary" href="transit-insight.html">View transit case study</a></div>
+        <div class="actions"><a class="button primary" href="transit-insight.html">View transit case study</a><a class="button" href="https://github.com/firashaiman/urban-mobility-intelligence">Transit on GitHub</a></div>
       </article>
     </section>
     <section class="wrap" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About &amp; Skills</h2>
-      <p class="intro">I build reports with SQL, Excel, and Power BI. My transit project found that more than half of the review records had no text, which matters when interpreting the neutral sentiment label.</p>
+      <p class="intro">I enjoy taking a question people ask in their day-to-day work and figuring out which data can answer it. I like checking what the numbers actually represent, then building a report that makes the next decision easier. I’m looking for an entry-level analyst or BI role where I can work with business teams and own reporting from data preparation to dashboard.</p>
       <div class="skills-grid">
         <article class="skill" style="--tint: #e9f3e9; --icon: #136355">
           <div class="icon" aria-hidden="true"><div class="bars"><i style="--height: 12px; --step: 0"></i><i style="--height: 19px; --step: 1"></i><i style="--height: 15px; --step: 2"></i><i style="--height: 27px; --step: 3"></i></div></div>
@@ -117,7 +127,7 @@
         </article>
       </div>
     </section>
-    <section class="wrap" id="experience">>
+    <section class="wrap" id="experience">
       <h2>Experience</h2>
       <article class="panel">
         <h3>Software Development Intern · UTM Digital</h3>
@@ -162,9 +172,10 @@
     <section id="contact">
       <div class="wrap">
         <h2>Get in touch</h2>
-        <p class="intro">I’m open to entry-level Data Analyst and BI Analyst opportunities.</p>
+        <p class="intro">I’m open to full-time Data Analyst and BI Analyst roles. Email me about a role or a project, or browse my GitHub for source code and analysis notes.</p>
         <div class="actions">
           <a class="button primary" href="mailto:firashaiman266@gmail.com">firashaiman266@gmail.com</a>
+          <a class="button" href="https://github.com/firashaiman">GitHub profile</a>
         </div>
       </div>
     </section>

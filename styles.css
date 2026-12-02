@@ -117,7 +117,7 @@ figcaption strong { color: var(--ink); }
 .site-brand { font-weight: 800; flex-shrink: 0; }
 .nav-links a { padding-inline: 5px; }
 .nav-links a:focus-visible { outline-offset: -3px; }
-.home-page .hero h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); }
+.home-page .hero h1 { font-size: clamp(2.25rem, 5vw, 4.4rem); }
 .home-page .hero { padding-block: clamp(20px, 3vw, 40px); }
 .project > h3 { margin: 8px 0 12px; font-size: clamp(1.6rem, 3vw, 2.6rem); }
 .evidence { margin-top: 12px; }
@@ -129,3 +129,13 @@ figcaption strong { color: var(--ink); }
   .site-brand { font-size: .85rem; }
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.quick-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px; margin: 24px 0 0; padding: 0; }
+.quick-facts div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf7; }
+.quick-facts dt, .project-source { color: var(--muted); font-size: .88rem; }
+.quick-facts dd { margin: 3px 0 0; font-weight: 700; line-height: 1.35; }
+.project-source { margin-top: 8px; }
+@media (max-width: 640px) {
+  .quick-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick-facts div { padding: 10px; }
+}
