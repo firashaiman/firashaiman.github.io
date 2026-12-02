@@ -52,21 +52,22 @@
     <section class="wrap" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
       <article class="project" id="transit-insight">
-        <p class="kicker">Final-year project · Transit analytics</p>
+        <p class="kicker">Final-year project · Public transport analytics</p>
         <h3>Urban Mobility Intelligence</h3>
-        <p class="intro">I compared Malaysian public transport schedules with station ratings and written feedback.</p>
-        <p class="project-source"><strong>Dataset</strong> Public Malaysian GTFS schedules and Google Maps station reviews.</p>
+        <p class="intro">I built an interactive dashboard that brings Malaysian public transport timetables and commuter feedback together. It helps users compare scheduled services and see what passengers report about stations when planning a trip.</p>
+        <p class="project-source"><strong>Data sources</strong> Official static transit schedules (GTFS) from data.gov.my and public station reviews from Google Maps.</p>
         <div class="sales-previews sales-preview-single">
           <figure>
-            <img src="assets/transit-insight/rail-time-band-coverage.webp" alt="Coverage table showing estimated stop records in five time bands for LRT, MRT, Monorail, and BRT" width="1344" height="544" loading="lazy">
+            <img src="assets/transit-insight/overview.jpg" alt="Original Transit Insight dashboard showing stops by transport mode, scheduled trips by stop, and commuter review summaries" width="1292" height="729" loading="lazy">
           </figure>
         </div>
-        <p><strong>Finding.</strong> More than half of the review records had no written feedback. The original analysis counted those entries as neutral alongside written reviews with neutral language.</p>
+        <p><strong>What I built.</strong> I used Python to prepare the schedule and review data, Power BI to visualize service and sentiment patterns, and Streamlit to build a route planner. The project website brought the dashboard and planner together.</p>
+        <p><strong>User evaluation.</strong> I ran a before-and-after survey and a user acceptance test. The average route-planning rating rose from 2.97 to 3.21 after participants tried the prototype. The largest gains were in safety and awareness and in perceived helpfulness.</p>
         <div class="project-stack">
           <p class="stack-label">Tech stack</p>
-          <ul class="tags" role="list"><li>Python</li><li>Pandas</li><li>NLTK VADER</li><li>Hadoop HDFS</li><li>Apache Hive</li><li>Power BI</li><li>DAX</li></ul>
+          <ul class="tags" role="list"><li>Python</li><li>Pandas</li><li>NLTK VADER</li><li>Hadoop HDFS</li><li>Apache Hive</li><li>Power BI</li><li>DAX</li><li>Streamlit</li><li>Wix Studio</li></ul>
         </div>
-        <div class="actions"><a class="button primary" href="transit-insight.html">View transit case study</a><a class="button" href="https://github.com/firashaiman/urban-mobility-intelligence">Transit on GitHub</a></div>
+        <div class="actions"><a class="button primary" href="transit-insight.html">View Project</a><a class="button" href="https://github.com/firashaiman/urban-mobility-intelligence">Transit on GitHub</a></div>
       </article>
       <article class="project sales-project" id="sales-performance">
         <p class="kicker">Power BI · Retail analytics</p>
